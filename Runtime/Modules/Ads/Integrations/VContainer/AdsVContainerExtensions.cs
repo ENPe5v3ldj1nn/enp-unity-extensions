@@ -12,7 +12,7 @@ namespace ENP.UnityExtensions.Ads
             builder.Register<AdThrottleService>(Lifetime.Singleton);
             builder.Register<ConsentService>(Lifetime.Singleton);
             builder.Register<AdMobService>(Lifetime.Singleton);
-            builder.Register<IosAttAuthorizationRequester>(Lifetime.Singleton);
+            builder.Register(_ => new IosAttAuthorizationRequester(), Lifetime.Singleton);
             builder.Register<AdReadinessCoordinator>(Lifetime.Singleton);
         }
     }

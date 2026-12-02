@@ -49,6 +49,10 @@
   `RegisterFirebaseAnalyticsBackend`.
 
 ### Fixed
+- `RegisterAdsModule` no longer throws `VContainerException: No such registration of type: System.String`
+  when `AdReadinessCoordinator` is resolved. VContainer cannot satisfy the optional `label` parameter of
+  `IosAttAuthorizationRequester(string label = null)`, so the requester is now registered through a factory
+  that calls the parameterless form.
 - `HierarchyHoverToggle` (the `A` key toggles the selected objects' active state in the Hierarchy)
   works again on Unity 6.6+, where the Hierarchy window moved to UI Toolkit and
   `EditorApplication.hierarchyWindowItem*OnGUI` no longer fires. On 6.6+ it is a shortcut scoped to
