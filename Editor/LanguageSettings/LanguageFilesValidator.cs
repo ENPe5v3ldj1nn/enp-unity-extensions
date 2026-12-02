@@ -44,6 +44,10 @@ namespace ENP.UnityExtensions.Editor
             @"\b(?:LanguageController\.(?:Get|GetArray|GetPlural)|SetKey(?:WithParams)?|SetArrayKey(?:WithParams)?|SetPluralKey)\s*\(\s*""([^""]+)""",
             RegexOptions.Compiled);
 
+        private static readonly Regex StringOrCommentRegex = new Regex(
+            @"@?""(?:[^""\\\r\n]|\\.)*""|//[^\r\n]*|/\*[\s\S]*?\*/",
+            RegexOptions.Compiled);
+
         private static readonly long[] PluralProbeCounts = BuildPluralProbeCounts();
 
         public static IReadOnlyList<LanguageFileIssue> ValidateProject()
@@ -81,7 +85,7 @@ namespace ENP.UnityExtensions.Editor
                     continue;
                 }
 
-                foreach (Match match in CodeKeyRegex.Matches(text))
+                foreach (Match match in CodeKeyRegex.Matches(StripComments(text)))
                 {
                     var key = match.Groups[1].Value;
                     if (!string.IsNullOrWhiteSpace(key))
@@ -90,6 +94,11 @@ namespace ENP.UnityExtensions.Editor
             }
 
             return result;
+        }
+
+        private static string StripComments(string text)
+        {
+            return StringOrCommentRegex.Replace(text, match => match.Value[0] == '/' ? string.Empty : match.Value);
         }
 
         private static List<string> FindLanguageRoots()
@@ -221,7 +230,7 @@ namespace ENP.UnityExtensions.Editor
                 return result;
             }
 
-            foreach (var file in Directory.GetFiles(folder, "*.json", SearchOption.TopDirectoryOnly).OrderBy(path => path, StringComparer.Ordinal))
+            foreach (var file in Directory.GetFiles(folder, "*.json", SearchOption.AllDirectories).OrderBy(path => path, StringComparer.Ordinal))
             {
                 JObject json;
                 try
