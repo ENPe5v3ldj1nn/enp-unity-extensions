@@ -10,7 +10,7 @@ always compiled.
 | Module | What it is |
 |---|---|
 | Language | JSON localization: `LanguageController`, `SetKey` for TMP, plurals, files validator. |
-| Window / UI | Window stack (`AbstractUiController`, `AnimatedWindow`, `[UiWindow]`) and UI components: buttons, sliders, gradients, rounded shapes, scroll, layout, effects. |
+| Window / UI | Window stack (`AbstractUiController`, `AnimatedWindow`, `[UiWindow]`) and UI components: buttons (scale or sink press), sliders, gradients, rounded shapes, scroll, layout, effects. |
 | Popup | `PopupController`, `PopupWindow`. |
 | Ads | AdMob wrapper with UMP consent, ATT and throttling. Needs `ENP_ADMOB`. |
 | Analytics | Vendor-agnostic analytics core with a persisted event queue. |
